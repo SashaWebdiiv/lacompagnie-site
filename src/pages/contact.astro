@@ -330,8 +330,9 @@ import { limites, motifs } from "../data/contact";
     overflow: hidden;
   }
 
+  /* Place qu'occupait la case anti-robots (hCaptcha) de l'ancien formulaire, gardée à toutes les largeurs. */
   .formulaire__espace {
-    height: 48px;
+    height: 131px;
   }
 
   .formulaire__erreur {
@@ -417,16 +418,12 @@ import { limites, motifs } from "../data/contact";
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .contact {
-      padding: 20px 20px 40px;
+      padding: 20px 20px 70px;
     }
 
     .contact h1 {
-      margin-bottom: 25px;
+      margin-bottom: 21px;
       font-size: 30px;
-    }
-
-    .formulaire {
-      padding: 0 2px;
     }
 
     .champs-duo {
@@ -437,7 +434,7 @@ import { limites, motifs } from "../data/contact";
     .champ input,
     .champ select,
     .champ textarea {
-      height: 69px;
+      height: 70px;
       padding: 20px;
       font-size: 14px;
     }
@@ -449,7 +446,7 @@ import { limites, motifs } from "../data/contact";
     }
 
     .champ textarea {
-      height: 148px;
+      height: 150px;
     }
 
     .formulaire__envoi button {
