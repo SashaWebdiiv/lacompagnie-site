@@ -112,6 +112,22 @@ const { page, titre, contenu } = Astro.props;
     display: none;
   }
 
+  /* Tablette (768 à 1024 px) : mesures de l'ancien site. */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .page-legale {
+      padding: 40px 30px 50px;
+    }
+
+    .page-legale h1 {
+      padding-bottom: 20px;
+      font-size: 50px;
+    }
+
+    .page-legale__texte {
+      padding: 30px 10px 0 0;
+    }
+  }
+
   @media (max-width: 767px) {
     .page-legale {
       padding: 20px 20px 40px;

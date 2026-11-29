@@ -373,6 +373,47 @@ import { limites, motifs } from "../data/contact";
     color: var(--gris-fonce);
   }
 
+  /* ── Tablette (768 à 1024 px) : formulaire de 620 px, champs plus bas, comme l'ancien site.
+     Il était centré dans un bloc plus étroit de 10 px : 5 px plus à gauche. ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .contact {
+      padding: 40px 20px 50px;
+    }
+
+    .contact h1 {
+      margin-bottom: 20px;
+      font-size: 50px;
+    }
+
+    .formulaire {
+      max-width: 620px;
+      transform: translateX(-5px);
+    }
+
+    .champ input,
+    .champ select,
+    .champ textarea {
+      height: 70px;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .champ select {
+      padding-right: 50px;
+      background-position: right 18px center;
+      background-size: 12px 20px;
+    }
+
+    .champ textarea {
+      height: 150px;
+    }
+
+    .formulaire__envoi button {
+      padding: 17px 30px;
+      font-size: 17px;
+    }
+  }
+
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .contact {

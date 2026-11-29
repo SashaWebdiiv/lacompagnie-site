@@ -552,6 +552,38 @@ const adresses = [
     .carte-info--lieux { padding: 50px 15px 30px; }
   }
 
+  /* ── Tablette seule (768 à 1024 px) : mesures de l'ancienne page ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    /* L'image flotte sans agrandir le bloc : la hauteur suit le texte, comme sur l'ancien site. */
+    /* Le 1 px du haut empêche la marge du titre de sortir du bloc (et d'entraîner l'image). */
+    .intro__texte { display: block; padding: 1px 14px 30px 0; }
+    .intro__illustration { margin-top: 7px; }
+    .intro h1 { margin-top: 135px; }
+    .repere--one { height: 36px; }
+
+    .titre-bloc h2 { font-size: 38px; line-height: 38px; }
+    .titre-bloc--cours { padding-bottom: 50px; }
+    .titre-bloc--cours p { padding-bottom: 14.4px; }
+
+    /* Les cartes d'une même rangée sont centrées verticalement, pas étirées. */
+    .cartes { align-items: center; gap: 30px 28px; }
+    .carte-cours--3 { margin: 0 -7px 0 7px; }
+    .carte-cours--5 { margin-left: 14px; }
+
+    .titre-bloc--profs p { margin: 10px 0 14.4px; }
+    .profs__liste {
+      grid-template-columns: 1fr 20px 1fr 8px 1fr 14px;
+      align-items: start;
+    }
+    .prof:nth-child(1) { grid-column: 1; }
+    .prof:nth-child(2) { grid-column: 3; }
+    .prof:nth-child(3) { grid-column: 5; }
+    .prof:nth-child(3) .prof__contenu { padding-bottom: 0; }
+
+    .infos__accroche { padding-bottom: 14.4px; }
+    .infos__cartes { gap: 28px; }
+  }
+
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .intro {

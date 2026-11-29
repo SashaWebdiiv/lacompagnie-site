@@ -30,7 +30,7 @@ const portes = [
     image: imageCours,
     titre: "Les coulisses, côté réseaux",
     texte:
-      "Explorez nos projets, nos spectacles, et tous les éclats de scène qu’on partage sur les réseaux. C’est ici que tout se joue en images.",
+      "Explorez nos projets, nos spectacles, et tous les éclats de scène qu’on partage sur les réseaux.<br>C’est ici que tout se joue en images.<br><br>",
     href: "/cours/",
   },
   {
@@ -145,7 +145,7 @@ const portes = [
                 <Image class="carte__image" src={porte.image} alt="" widths={[420, 700]} sizes="(max-width: 767px) 100vw, 420px" />
                 <div class="carte__contenu">
                   <h3>{porte.titre}</h3>
-                  <p>{porte.texte}</p>
+                  <p set:html={porte.texte} />
                   <a class="carte__lien" href={porte.href}>
                     En savoir plus<span class="visuellement-cache"> : {porte.titre}</span>
                   </a>
@@ -476,8 +476,109 @@ const portes = [
 
     .portes__titre { max-width: 560px; padding-bottom: 50px; }
 
-    .troupe__action { padding-top: 30px; }
     .troupe__bouton { font-size: 16px; padding: 16px 26px; }
+  }
+
+  /* ── Tablette seulement (768 à 1024 px), valeurs relevées sur l'ancien site ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    /* L'en-tête est dans le flux en tablette ; l'ouverture remonte dessous de 94 px, comme avant
+       (d'où une bande blanche quand le menu passe sur deux lignes, vers 768 px). */
+    .ouverture {
+      height: 615px;
+      margin-top: -94px;
+      padding: 100px 30px;
+    }
+
+    .ouverture h1 {
+      margin-bottom: 30px;
+      font-size: 75px;
+      line-height: 75px;
+    }
+
+    .ouverture p {
+      margin-bottom: 44px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .presentation {
+      padding: 70px 30px 35px;
+    }
+
+    .presentation__texte {
+      flex-basis: 65%;
+    }
+
+    .presentation__paragraphes {
+      padding-bottom: 29px;
+    }
+
+    .presentation__paragraphes p {
+      font-size: 13px;
+      line-height: 19.5px;
+    }
+
+    /* Colonne des chiffres centrée verticalement par rapport au texte. */
+    .chiffres {
+      align-self: center;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .chiffre {
+      padding: 30px 30px 25px;
+    }
+
+    .chiffre__valeur {
+      margin-bottom: 15px !important;
+      font-size: 34px;
+      line-height: 34px;
+    }
+
+    .chiffre__libelle {
+      font-size: 16px;
+      line-height: 20.8px;
+    }
+
+    .portes {
+      padding: 35px 30px 70px 20px;
+    }
+
+    .portes__trait {
+      margin: 25px auto;
+    }
+
+    .portes__titre {
+      padding-bottom: 70px;
+      font-size: 38px;
+      line-height: 38px;
+    }
+
+    /* En tablette, les cartes gardent chacune leur hauteur. */
+    .portes__cartes {
+      align-items: start;
+    }
+
+    .troupe {
+      padding: 50px 30px;
+    }
+
+    .troupe__texte {
+      max-width: none;
+      padding-right: 30px;
+    }
+
+    .troupe h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+      line-height: 28px;
+    }
+
+    .troupe p {
+      margin-bottom: 50px;
+      font-size: 14px;
+      line-height: 21px;
+    }
   }
 
   /* ── Mobile ── */
@@ -564,8 +665,14 @@ const portes = [
       gap: 30px;
     }
 
+    /* 443,5 px comme l'ancien site : le lien en bloc évite la ligne de texte qui ajoutait 2 px. */
     .carte {
-      min-height: 443px;
+      min-height: 443.5px;
+    }
+
+    .carte__lien {
+      display: block;
+      width: fit-content;
     }
 
     .troupe {
@@ -590,6 +697,7 @@ const portes = [
     }
 
     .troupe__action {
+      padding-top: 30px;
       text-align: center;
     }
 

@@ -316,6 +316,49 @@ const moins =
     vertical-align: -0.1em;
   }
 
+  /* ── Tablette (768 à 1024 px) : mesures de l'ancienne page ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    /* La FAQ commence 85 px sous le bandeau noir (205 − 220 + 100). */
+    .spectacle-billet {
+      padding: 10px 30px 205px;
+    }
+
+    .spectacle-billet__visuel {
+      background-position: 0 0;
+    }
+
+    .spectacle-billet__action .bouton {
+      padding: 19px 30px;
+      font-size: 16px;
+    }
+
+    .faq {
+      padding-bottom: 45px;
+    }
+
+    /* En 768, l'animation (153 px) déborde de la colonne au lieu de l'élargir. */
+    .faq__titre {
+      flex-basis: 27%;
+      min-width: 0;
+    }
+
+    .faq__titre h2 {
+      font-size: 26px;
+      line-height: 26px;
+    }
+
+    .faq__animation {
+      width: 153px;
+      height: 153px;
+      margin-left: 50%;
+      translate: -50%;
+    }
+
+    .accordeon {
+      padding: 21px 21px 27px;
+    }
+  }
+
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .spectacle-billet {

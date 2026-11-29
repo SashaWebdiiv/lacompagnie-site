@@ -317,6 +317,18 @@ const rangees = [0, 2, 4, 6].map((i) => [i, i + 1]);
     }
   }
 
+  /* ── Tablette seule (768 à 1024 px) ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .presentation-galerie h1 {
+      font-size: 50px;
+    }
+
+    /* 20 px d'écart avant le pied de page, comme sur l'ancien site (pas sur ordinateur). */
+    .rangee:last-of-type {
+      margin-bottom: 20px;
+    }
+  }
+
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .presentation-galerie {

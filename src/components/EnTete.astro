@@ -345,8 +345,67 @@ const estActif = (href: string) => (href === "/" ? chemin === "/" : chemin.start
     overflow: hidden;
   }
 
-  /* ── Tablette et mobile : logo seul + hamburger toujours visible ── */
-  @media (max-width: 1024px) {
+  /* ── Tablette (768 à 1024 px) : même disposition que l'ordinateur, en plus petit, comme l'ancien site.
+     Le menu passe sur deux lignes quand il manque de place. ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .entete {
+      position: relative;
+      align-items: stretch;
+      width: 100%;
+      height: auto;
+      padding: 10px 20px 11px;
+    }
+
+    /* Logo de 52 px de haut sur l'ancien site (51,5 ici) : on complète pour garder 93 px d'en-tête. */
+    .entete__logo {
+      flex: 0 0 25%;
+      padding: 10px 10px 10.5px;
+    }
+
+    .entete__logo img {
+      width: 115px;
+    }
+
+    .entete__nav {
+      flex: 0 0 50%;
+      margin-top: 0;
+      padding: 10px;
+    }
+
+    .entete__nav ul {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      width: fit-content;
+      max-width: 100%;
+      margin: 2px auto;
+    }
+
+    .entete__nav a {
+      font-size: 14px;
+      line-height: 14px;
+    }
+
+    .entete__billetterie {
+      top: 22px;
+      right: 34px;
+      padding: 15px 26px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+
+    .entete__billetterie svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hamburger {
+      top: 50px;
+      right: 50px;
+    }
+  }
+
+  /* ── Mobile : logo seul + hamburger toujours visible ── */
+  @media (max-width: 767px) {
     .entete {
       width: 100%;
       height: auto;

@@ -758,6 +758,39 @@ const icones = {
     .match__carrousel { --hauteur: 151px; --ecart: 10px; }
   }
 
+  /* ── Tablette seule (768 à 1024 px) : mesures de l'ancienne page ── */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .entree { padding: 20px 20px 35px; }
+    .titre-bloc { padding-bottom: 0; }
+    .trait--titre { margin: 2px auto 32px; }
+    .titre-bloc h1 { line-height: 38px; }
+
+    .ave__grille { grid-template-columns: 36.25% 1fr; }
+    .spectacle { margin: 0; }
+    .spectacle__affiche { margin-bottom: 15px; }
+    .spectacle__contenu { padding-bottom: 0; }
+    .spectacle__saison { font-size: 14px; }
+
+    .murder__grille { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .murder__redaction { padding-bottom: 30px; }
+    /* Cartes collées l'une à l'autre, le texte commence 40 px sous le haut de l'image. */
+    .carte-murder {
+      height: calc(var(--hauteur) + 50px);
+      margin: 0;
+      padding: 40px 25px 10px;
+    }
+
+    /* Bloc « Match » de largeur fixe, comme sur l'ancien site. */
+    .match__grille {
+      width: 706px;
+      grid-template-columns: 335px 331px;
+    }
+    .tarif { width: auto; }
+
+    .infos-projets { min-height: 295px; padding: 35px 30px 20px; }
+    .infos-projets h2 { font-size: 38px; line-height: 38px; }
+  }
+
   /* ── Mobile ── */
   @media (max-width: 767px) {
     .entree {
