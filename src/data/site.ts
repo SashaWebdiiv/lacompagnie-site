@@ -4,6 +4,8 @@ export const site = {
   url: "https://lacompagnie.net",
   slogan: "Troupe de théâtre à Sucy-en-Brie",
   email: "hello@lacompagnie.net",
+  // Adresse affichée dans le pied de page : une des salles de cours, comme sur l'ancien site.
+  // Le siège (21, rue du Moulin à Vent) figure dans les pages légales.
   adresse: ["14, place du Clos de Pacy", "94370 Sucy-en-Brie"],
   instagram: "https://www.instagram.com/l_acompagnie/",
   facebook: "https://www.facebook.com/LacompagnieSucy",
