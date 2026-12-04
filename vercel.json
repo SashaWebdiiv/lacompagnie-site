@@ -4,29 +4,100 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(?<sous>.*)\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sous>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
-    { "source": "/troupe/", "destination": "/", "permanent": true },
-    { "source": "/eleve/", "destination": "/", "permanent": true },
-    { "source": "/login/", "destination": "/", "permanent": true },
-    { "source": "/logout/", "destination": "/", "permanent": true },
-    { "source": "/register/", "destination": "/", "permanent": true },
-    { "source": "/account/", "destination": "/", "permanent": true },
-    { "source": "/members/", "destination": "/", "permanent": true },
-    { "source": "/user/", "destination": "/", "permanent": true },
-    { "source": "/user/:path*", "destination": "/", "permanent": true },
-    { "source": "/events/", "destination": "/", "permanent": true },
-    { "source": "/event/:path*", "destination": "/", "permanent": true },
-    { "source": "/password-reset/", "destination": "/", "permanent": true },
-    { "source": "/wp-admin/", "destination": "/", "permanent": true },
-    { "source": "/wp-admin/:path*", "destination": "/", "permanent": true },
-    { "source": "/wp-login.php", "destination": "/", "permanent": true },
-    { "source": "/feed/", "destination": "/", "permanent": true },
-    { "source": "/feed/:path*", "destination": "/", "permanent": true },
-    { "source": "/sitemap_index.xml", "destination": "/sitemap-index.xml", "permanent": true },
-    { "source": "/:type(page|post|category|tribe_events|lp_course)-sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
+    {
+      "source": "/troupe/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/eleve/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/logout/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/register/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/account/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/members/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/user/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/events/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/event/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/password-reset/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/:type(page|post|category|tribe_events|lp_course)-sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    }
   ]
 }
