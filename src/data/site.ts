@@ -99,6 +99,10 @@ export const seo = {
     titre: "Politique de cookies – L'acompagnie improvisée",
     description: "Politique de cookies de l'Acompagnie improvisée, troupe de théâtre à Sucy-en-Brie.",
   },
+  introuvable: {
+    titre: "Page non trouvée – L'acompagnie improvisée",
+    description: "Cette page n'existe pas ou a été déplacée.",
+  },
 } as const;
 
 export type CleSeo = keyof typeof seo;

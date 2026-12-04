@@ -1,0 +1,12 @@
+---
+/**
+ * Page « introuvable », avec le même titre que l'ancien site WordPress.
+ * Les articles de démonstration de l'ancien site (finance, « Bonjour tout le monde »…) arrivent ici.
+ */
+import PageLegale from "../components/PageLegale.astro";
+
+const contenu = `<p>Cette page n’existe pas ou a été déplacée lors de la refonte du site.</p>
+<p><a href="/">Retourner à l’accueil</a> – <a href="/cours/">Nos cours</a> – <a href="/projets/">Nos projets</a> – <a href="/contact/">Nous contacter</a></p>`;
+---
+
+<PageLegale page="introuvable" titre="La page ne peut pas être trouvée." contenu={contenu} />
