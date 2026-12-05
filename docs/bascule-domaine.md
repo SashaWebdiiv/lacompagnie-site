@@ -8,43 +8,44 @@ indisponible quelques minutes, le temps que Vercel crée le certificat HTTPS : c
 
 ## 1. La veille : préparer
 
-1. **Vercel** → projet `lacompagnie-site` → *Settings* → *Domains* → *Add Domain* :
-   saisir `lacompagnie.net` et accepter la proposition de rediriger `www.lacompagnie.net` vers
-   `lacompagnie.net` (l'ancien site faisait déjà cette redirection).
+1. **Vercel** → projet `lacompagnie-site` → *Settings* → *Domains* : `lacompagnie.net` et `www.lacompagnie.net`
+   sont ajoutés (fait le 2026-12-05). Vérifier le **sens de la redirection** : c'est `www.lacompagnie.net` qui doit
+   rediriger (308) vers `lacompagnie.net`, et `lacompagnie.net` qui doit être relié à *Production*, comme sur
+   l'ancien site et comme le déclarent le sitemap et les balises canoniques.
    Vercel affiche « Invalid Configuration » : c'est normal tant que le DNS n'est pas changé.
 2. **Cloudflare** → `lacompagnie.net` → *DNS* → *Records* : faire une **capture d'écran** des
    enregistrements actuels (pour pouvoir revenir en arrière).
-3. Regarder le **type** de `statistiques` et `billetterie` dans Cloudflare :
-   - **A** avec l'adresse IP du serveur : rien à faire ;
-   - **CNAME** vers `lacompagnie.net` : les remplacer **avant la bascule** par un A vers l'adresse IP du serveur
-     (celle de l'enregistrement A de `@`, proxy orange conservé). Sinon ils suivraient `lacompagnie.net` vers Vercel
-     et Matomo et Pretix deviendraient inaccessibles avant les exports.
+3. Sous-domaines du serveur : **vérifié le 2026-12-05, rien à faire.** Le serveur est désigné par un seul
+   enregistrement, `ddns` (A, DNS only), et tous ses services sont des CNAME vers `ddns.lacompagnie.net`, pas vers
+   `lacompagnie.net` : ils ne suivront pas le site vers Vercel.
 4. DynHost : **vérifié le 2026-12-05, rien à arrêter.** Aucune mise à jour DNS par l'API dans le journal
    d'audit Cloudflare sur deux mois, et aucun jeton API. Aucun programme ne réécrira donc l'ancienne adresse
    par-dessus Vercel. (Si un programme de ce type apparaît un jour, voir « Repérer le DynHost » en bas de page.)
 
 ## 2. Le jour J : changer les enregistrements dans Cloudflare
 
-Tous les nouveaux enregistrements sont en **DNS only (nuage gris)**, comme le recommande Vercel.
+Seuls deux enregistrements changent. Les nouveaux sont en **DNS only (nuage gris)**, comme le recommande Vercel.
 
 | Action | Type | Nom | Valeur | Proxy |
 | --- | --- | --- | --- | --- |
-| Supprimer | A et **AAAA** | `lacompagnie.net` (`@`) | adresses de l'ancien serveur | — |
-| Supprimer | A, AAAA ou CNAME | `www` | adresses de l'ancien serveur | — |
+| Supprimer | CNAME | `lacompagnie.net` | `ddns.lacompagnie.net` | — |
 | Ajouter | A | `@` | `216.198.79.1` | DNS only |
 | Ajouter | A | `@` | `64.29.17.1` | DNS only |
-| Ajouter | CNAME | `www` | `e90a83da71022f11.vercel-dns-017.com` | DNS only |
+| Modifier | CNAME | `www` | `ddns.lacompagnie.net` → `e90a83da71022f11.vercel-dns-017.com` | Proxied → **DNS only** |
 
-Bien supprimer aussi les **AAAA** (IPv6) : sinon une partie des visiteurs continuerait d'arriver sur l'ancien serveur.
+Le CNAME de `lacompagnie.net` doit être supprimé **avant** d'ajouter les A (Cloudflare refuse les deux sur le même nom).
+Il n'y a pas d'enregistrement AAAA (IPv6) à supprimer : c'est le proxy orange qui fournissait l'IPv6.
 Les valeurs ci-dessus sont celles recommandées par Vercel pour ce projet ; en cas de doute, recopier celles
 affichées dans *Settings → Domains*.
 
 **Ne pas toucher :**
 
+- `ddns` (A, adresse du serveur) et les CNAME qui pointent dessus : `billetterie` (Pretix), `statistiques` (Matomo),
+  `cotisation`, `monitoring` (Grafana) : ils restent sur l'ancien serveur jusqu'aux exports ;
+- `static` (CNAME vers `lacompagnie.pages.dev`, Cloudflare Pages) ;
+- `send`, `rsend` et `resend._domainkey` (formulaire de contact, Resend) ;
 - les **MX** `mx3.mail.ovh.net` / `mx4.mail.ovh.net` et le TXT `v=spf1 include:mx.ovh.com ~all` (mails OVH) ;
-- `send` et `resend._domainkey` (formulaire de contact, Resend) ;
-- les TXT `MS=…` (Microsoft) et `1|www.lacompagnie.net` (OVH) ;
-- `statistiques` (Matomo) et `billetterie` (Pretix) : ils restent sur l'ancien serveur jusqu'aux exports.
+- les TXT `MS=…` (Microsoft), `1|www.lacompagnie.net` (OVH) et `_acme-challenge` (validation de certificats).
 
 ## 3. Vérifier
 
@@ -67,7 +68,7 @@ orange s'ils l'avaient). L'ancien site revient en quelques minutes.
 ## 5. Ensuite
 
 - Google Analytics 4 et Search Console (voir `src/data/site.ts`, objet `mesure`).
-- Exports Pretix et Matomo, puis suppression de `statistiques` et `billetterie` dans Cloudflare et extinction du serveur.
+- Exports Pretix et Matomo, puis suppression dans Cloudflare de `ddns` et des CNAME qui pointent dessus (`statistiques`, `billetterie`, `cotisation`, `monitoring`), et extinction du serveur.
 
 ## Repérer le DynHost
 
