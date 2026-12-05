@@ -47,7 +47,8 @@ export const liensLegaux = [
  *   inutile si la propriété est validée par DNS.
  */
 export const mesure = {
-  ga4: (import.meta.env.PUBLIC_GA4_ID as string | undefined) ?? "",
+  // Propriété GA4 « L'acompagnie improvisée – site » (créée le 2026-12-05), compte L'acompagnie Improvisée.
+  ga4: (import.meta.env.PUBLIC_GA4_ID as string | undefined) || "G-KKSGBQXXTB",
   searchConsole: "",
 };
 
