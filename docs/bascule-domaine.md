@@ -14,8 +14,15 @@ indisponible quelques minutes, le temps que Vercel crée le certificat HTTPS : c
    Vercel affiche « Invalid Configuration » : c'est normal tant que le DNS n'est pas changé.
 2. **Cloudflare** → `lacompagnie.net` → *DNS* → *Records* : faire une **capture d'écran** des
    enregistrements actuels (pour pouvoir revenir en arrière).
-3. Repérer le programme d'IP dynamique (DynHost) de l'ancien serveur et **l'enregistrement qu'il met à jour**.
-   Il faudra l'arrêter au moment de la bascule, sinon il peut réécrire l'ancienne adresse par-dessus Vercel.
+3. Regarder le **type** de `statistiques` et `billetterie` dans Cloudflare :
+   - **A** avec l'adresse IP du serveur : rien à faire ;
+   - **CNAME** vers `lacompagnie.net` : les remplacer **avant la bascule** par un A vers l'adresse IP du serveur
+     (celle de l'enregistrement A de `@`, proxy orange conservé). Sinon ils suivraient `lacompagnie.net` vers Vercel
+     et Matomo et Pretix deviendraient inaccessibles avant les exports.
+4. Repérer le programme d'IP dynamique (DynHost) de l'ancien serveur et **les enregistrements qu'il met à jour**
+   (voir « Repérer le DynHost » en bas de page). Au moment de la bascule, il ne doit plus toucher à `@` ni à `www`,
+   sinon il peut réécrire l'ancienne adresse par-dessus Vercel. S'il met aussi à jour `statistiques` et
+   `billetterie`, le laisser tourner pour eux seuls jusqu'aux exports.
 
 ## 2. Le jour J : changer les enregistrements dans Cloudflare
 
@@ -40,7 +47,7 @@ affichées dans *Settings → Domains*.
 - les TXT `MS=…` (Microsoft) et `1|www.lacompagnie.net` (OVH) ;
 - `statistiques` (Matomo) et `billetterie` (Pretix) : ils restent sur l'ancien serveur jusqu'aux exports.
 
-Juste après : **arrêter DynHost** sur l'ancien serveur.
+Juste après : **arrêter DynHost** sur l'ancien serveur, ou le restreindre à `statistiques` et `billetterie`.
 
 ## 3. Vérifier
 
@@ -64,3 +71,24 @@ orange s'ils l'avaient). L'ancien site revient en quelques minutes.
 
 - Google Analytics 4 et Search Console (voir `src/data/site.ts`, objet `mesure`).
 - Exports Pretix et Matomo, puis suppression de `statistiques` et `billetterie` dans Cloudflare et extinction du serveur.
+
+## Repérer le DynHost
+
+Le DNS est servi par Cloudflare : le DynHost d'OVH (onglet *DynHost* du domaine dans l'espace client OVH) n'a
+**aucun effet** tant que le domaine utilise les serveurs DNS de Cloudflare. Ce qui compte, c'est le programme qui
+met à jour Cloudflare. Trois endroits où le chercher :
+
+1. **Cloudflare** :
+   - *Gérer le compte* → *Journaux d'audit* : des modifications régulières d'un enregistrement A par l'API indiquent
+     l'enregistrement mis à jour ;
+   - *Mon profil* → *Jetons API* : le jeton utilisé par le programme, avec sa date de dernière utilisation.
+     Révoquer ce jeton arrête le programme à coup sûr.
+2. **La box internet** : beaucoup de box et de routeurs ont un client « DynDNS / DNS dynamique » intégré
+   (souvent dans *Réseau* ou *NAT/PAT*).
+3. **Le serveur** (Linux), en lecture seule :
+   - `cat /etc/ddclient.conf` (ddclient, le plus courant) ;
+   - `crontab -l` et `sudo crontab -l`, puis `ls /etc/cron.d` (script lancé à intervalles réguliers) ;
+   - `systemctl list-timers` (tâches planifiées systemd) ;
+   - `docker ps` (conteneurs comme `cloudflare-ddns`).
+
+   Sous Windows : le Planificateur de tâches et la liste des services.
