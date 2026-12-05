@@ -68,7 +68,7 @@ orange s'ils l'avaient). L'ancien site revient en quelques minutes.
 ## 5. Ensuite
 
 - Google Analytics 4 et Search Console (voir `src/data/site.ts`, objet `mesure`).
-- Exports Pretix et Matomo, puis suppression dans Cloudflare de `ddns` et des CNAME qui pointent dessus (`statistiques`, `billetterie`, `cotisation`, `monitoring`), et extinction du serveur.
+- Fermeture de l'ancien serveur (sans export) : voir `docs/extinction-serveur.md`.
 
 ## Repérer le DynHost
 
