@@ -10,11 +10,31 @@ Le site `lacompagnie.net` est sur Vercel depuis le 2026-12-05. L'ancien serveur 
 | `monitoring` | Grafana (surveillance du serveur, base Graphite) | Non : ne sert qu'à surveiller le serveur |
 | — | WordPress (ancien site, base MariaDB) | Facultatif : déjà extrait dans `Site Web/extraction/` |
 
-Toutes les commandes ci-dessous se tapent **sur le serveur**, dans un terminal, avec votre compte habituel.
-Elles ne font que **lire** et **copier**, sauf mention contraire. `sudo` demande votre mot de passe : tapez-le
-dans le terminal du serveur, jamais ailleurs.
+Toutes les commandes ci-dessous se tapent **sur le serveur**, dans un terminal (à distance, voir ci-dessous), avec
+votre compte habituel. Elles ne font que **lire** et **copier**, sauf mention contraire. `sudo` demande votre mot de
+passe : tapez-le dans le terminal du serveur, jamais ailleurs.
 
 Comptez une heure. Rien ne presse : le serveur peut tourner encore quelques semaines sans gêner le nouveau site.
+
+## Travailler à distance (serveur à Lille)
+
+Tout se fait depuis l'étranger, sauf l'effacement final des disques (étape 9).
+
+- **Exports par le navigateur (étapes 2a et 3a)** : aucune commande, depuis n'importe quel ordinateur. Ce sont les plus
+  importants (commandes, factures) : les faire **en premier**. Ils suffisent si l'accès au terminal ne fonctionne pas.
+- **Commandes (étapes 1 à 5)** : par SSH à travers Hamachi, ou dans un terminal ouvert par AnyDesk. Tester l'accès avant
+  de commencer. Personne ne pouvant redémarrer la machine sur place, éviter tout ce qui couperait la connexion : ne pas
+  redémarrer, ne toucher ni au réseau ni au pare-feu, et **garder AnyDesk et Hamachi sur le serveur jusqu'à la fin**.
+- **Rapatrier les archives** : elles sont créées sur le serveur. Les regrouper dans un fichier lisible par votre compte :
+
+  ```bash
+  sudo tar cf ~/archive-serveur.tar -C /root archive-serveur && sudo chown "$USER" ~/archive-serveur.tar
+  ```
+
+  puis le télécharger (transfert de fichiers d'AnyDesk, ou `scp` à travers Hamachi). Quelques centaines de Mo en
+  général. Une fois la copie vérifiée sur votre ordinateur, supprimer ce fichier du serveur : `rm ~/archive-serveur.tar`.
+- **Éteindre en dernier** : une machine éteinte à distance ne se rallume pas toute seule. On coupe donc d'abord l'accès
+  public dans Cloudflare (réversible en un clic), on attend, et on n'éteint qu'à la fin (étape 9).
 
 ## 1. Faire l'état des lieux
 
@@ -159,7 +179,8 @@ le NAS Taranis **et** pCloud.
 ## 7. Nettoyer Cloudflare
 
 *DNS* → *Records* : supprimer `billetterie`, `statistiques`, `cotisation`, `monitoring`, puis `ddns` (A vers l'adresse du
-serveur). Sauf si l'étape 6 a prévu une redirection pour `billetterie` ou `cotisation` : dans ce cas, les remplacer par
+serveur). Si vous vous connectez au serveur avec l'adresse `ddns.lacompagnie.net` (SSH par exemple), garder `ddns`
+jusqu'à l'extinction. AnyDesk et Hamachi n'en dépendent pas. Sauf si l'étape 6 a prévu une redirection pour `billetterie` ou `cotisation` : dans ce cas, les remplacer par
 les enregistrements que donnera Vercel.
 
 **Ne pas toucher** : `lacompagnie.net` (A Vercel), `www`, `static`, `send`, `rsend`, `resend._domainkey`, les MX et TXT
@@ -167,7 +188,9 @@ les enregistrements que donnera Vercel.
 
 ## 8. Fermer les services et comptes liés au serveur
 
-- **AnyDesk** et **Hamachi** : désinstaller (accès à distance au serveur, plus utiles).
+- **AnyDesk** et **Hamachi** : **seulement après l'extinction** (étape 9), car ce sont vos seuls accès au serveur.
+  Les désinstaller alors de votre ordinateur et retirer le serveur de vos comptes. Inutile de les enlever du serveur :
+  ses disques seront effacés.
 - **hCaptcha** : supprimer le site (le nouveau formulaire n'utilise plus de captcha).
 - **MaxMind** (géolocalisation pour Matomo) : supprimer le compte ou la clé de licence.
 - **Abonnements** propres au serveur (nom de domaine dynamique, sauvegardes Infomaniak, etc.) : résilier ceux qui ne
@@ -175,11 +198,27 @@ les enregistrements que donnera Vercel.
 - **Mots de passe** du serveur (root, bases de données, Grafana) : les supprimer du gestionnaire de mots de passe une
   fois le serveur effacé.
 
-## 9. Effacer et éteindre
+## 9. Couper, attendre, éteindre, effacer
 
 Une fois les archives vérifiées **et** copiées à deux endroits :
 
-1. Éteindre le serveur et attendre **une à deux semaines** : si quelqu'un réclame quelque chose, il est encore temps.
-2. Puis effacer les disques avant de donner, vendre ou jeter la machine : démarrer sur une clé USB (par exemple
-   ShredOS ou l'outil d'effacement du fabricant) et effacer chaque disque. Un simple formatage ne suffit pas : les
-   données (acheteurs, adhérents) resteraient récupérables.
+1. **Couper** : faire l'étape 7 (Cloudflare). Les services ne sont plus joignables, mais le serveur reste allumé et
+   vous y avez toujours accès. Si quelqu'un réclame quelque chose, recréer l'enregistrement suffit.
+2. **Attendre une à deux semaines.**
+3. **Facultatif, à distance** : supprimer les données personnelles du serveur, pour qu'il n'en reste plus en attendant
+   l'effacement des disques. **Irréversible** : seulement si les archives sont bien à deux endroits.
+
+   ```bash
+   sudo -u postgres dropdb pretix
+   ```
+   ```bash
+   sudo mysql -e 'DROP DATABASE matomo;'
+   ```
+
+   (avec les noms de bases relevés aux étapes 2b et 3b ; idem pour la base WordPress si vous le souhaitez).
+4. **Éteindre** : `sudo shutdown -h now`. La connexion se coupe : c'est normal, et définitif sans intervention sur place.
+   Puis fermer AnyDesk et Hamachi (étape 8).
+5. **Effacer les disques**, sur place (vous à votre retour, ou une personne de confiance à Lille), avant de donner,
+   vendre ou jeter la machine : démarrer sur une clé USB (par exemple ShredOS ou l'outil d'effacement du fabricant) et
+   effacer chaque disque. Un simple formatage ne suffit pas : les données resteraient récupérables. En attendant, la
+   machine éteinte peut rester où elle est.
