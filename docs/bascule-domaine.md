@@ -19,10 +19,9 @@ indisponible quelques minutes, le temps que Vercel crée le certificat HTTPS : c
    - **CNAME** vers `lacompagnie.net` : les remplacer **avant la bascule** par un A vers l'adresse IP du serveur
      (celle de l'enregistrement A de `@`, proxy orange conservé). Sinon ils suivraient `lacompagnie.net` vers Vercel
      et Matomo et Pretix deviendraient inaccessibles avant les exports.
-4. Repérer le programme d'IP dynamique (DynHost) de l'ancien serveur et **les enregistrements qu'il met à jour**
-   (voir « Repérer le DynHost » en bas de page). Au moment de la bascule, il ne doit plus toucher à `@` ni à `www`,
-   sinon il peut réécrire l'ancienne adresse par-dessus Vercel. S'il met aussi à jour `statistiques` et
-   `billetterie`, le laisser tourner pour eux seuls jusqu'aux exports.
+4. DynHost : **vérifié le 2026-12-05, rien à arrêter.** Aucune mise à jour DNS par l'API dans le journal
+   d'audit Cloudflare sur deux mois, et aucun jeton API. Aucun programme ne réécrira donc l'ancienne adresse
+   par-dessus Vercel. (Si un programme de ce type apparaît un jour, voir « Repérer le DynHost » en bas de page.)
 
 ## 2. Le jour J : changer les enregistrements dans Cloudflare
 
@@ -46,8 +45,6 @@ affichées dans *Settings → Domains*.
 - `send` et `resend._domainkey` (formulaire de contact, Resend) ;
 - les TXT `MS=…` (Microsoft) et `1|www.lacompagnie.net` (OVH) ;
 - `statistiques` (Matomo) et `billetterie` (Pretix) : ils restent sur l'ancien serveur jusqu'aux exports.
-
-Juste après : **arrêter DynHost** sur l'ancien serveur, ou le restreindre à `statistiques` et `billetterie`.
 
 ## 3. Vérifier
 
